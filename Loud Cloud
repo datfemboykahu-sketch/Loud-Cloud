@@ -1,0 +1,86 @@
+import { useState } from "react";
+import { CloudShape } from "@/components/CloudShape";
+import { AudioPlayer } from "@/components/AudioPlayer";
+
+const jokes = [
+  "Why don't skeletons fight? They don't have the guts.",
+  "I would tell you a chemistry joke, but I know I wouldn't get a reaction.",
+  "Why did the cloud go to school? To become a little brighter!",
+  "What do you call a cloud that's always happy? Cumulus-ted!",
+  "Why don't clouds ever get speeding tickets? They're always just drifting!"
+];
+
+const lynnSrFoods = [
+  "Lynn-sagna (Lasagna)", "Loud Burgers", "Dad's Famous Pancakes",
+  "Lynn Sr.'s Meatloaf", "Loud House Pizza", "Dad's Grilled Cheese",
+  "Lynn Sr.'s Chili", "Breakfast for Dinner", "Dad's Mystery Meat",
+  "Loud Family Tacos", "Lynn Sr.'s Soup Special", "Dad's BBQ Ribs"
+];
+
+export default function Home() {
+  const [currentJoke, setCurrentJoke] = useState("Tap for a joke!");
+  const [selfieMessage, setSelfieMessage] = useState("Take a Selfie");
+  const [showDinnerMenu, setShowDinnerMenu] = useState(false);
+  const [selectedFood, setSelectedFood] = useState("");
+  const [orderStatus, setOrderStatus] = useState("");
+  const [showMusicPlayer, setShowMusicPlayer] = useState(false);
+
+  // All your functions here for jokes, selfie, dinner, music...
+  
+  return (
+    <div className="sky-gradient min-h-screen relative overflow-hidden">
+      {/* Animated Clouds */}
+      <div className="cloud-container">
+        <div className="cloud cloud-1"><CloudShape variant="small" /></div>
+        <div className="cloud cloud-2"><CloudShape variant="medium" /></div>
+        <div className="cloud cloud-3"><CloudShape variant="large" /></div>
+      </div>
+
+      {/* Main Content with all buttons and modals */}
+      {/* Music Player Modal */}
+      {/* Dinner Menu Modal */}
+
+      import { useAudio } from "@/hooks/use-audio";
+
+export function AudioPlayer() {
+  const { isPlaying, isLoading, toggleAudio } = useAudio("/How_Its_Done.mp3");
+
+  return (
+    <button
+      onClick={toggleAudio}
+      className="bg-gray-800 hover:bg-gray-700 text-white rounded-full w-12 h-12 flex items-center justify-center text-xl"
+    >
+      {isPlaying ? "⏸" : "▶"}
+    </button>
+  );
+}
+
+interface CloudShapeProps {
+  variant: "small" | "medium" | "large";
+}
+
+export function CloudShape({ variant }: CloudShapeProps) {
+  const variantClasses = {
+    small: "cloud-shape-1",
+    medium: "cloud-shape-2", 
+    large: "cloud-shape-3"
+
+import { useState, useRef, useEffect } from "react";
+
+export function useAudio(src: string) {
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+
+  // Audio setup and controls...
+  
+  return { isPlaying, isLoading, toggleAudio };
+}
+
+<div>
+
+
+
+
+
+
